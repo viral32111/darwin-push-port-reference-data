@@ -1,0 +1,20 @@
+[package]
+version = "0.1.0"
+name = "darwin-push-port-reference-data"
+description = "A RESTful API for querying the National Rail Darwin Push Port timetable & reference data."
+homepage = "https://github.com/viral32111/darwin-push-port-reference-data"
+documentation = "https://github.com/viral32111/darwin-push-port-reference-data"
+authors = [ "viral32111 <contact@viral32111.com>" ]
+readme = "README.md"
+license = "AGPL-3.0-only"
+keywords = [ "restful-api", "micro-service", "national-rail", "darwin-push-port" ]
+categories = [ "command-line-utilities", "database", "caching", "network-programming", "data-structures" ]
+include = [ "src", "README.md", "LICENSE.txt" ]
+publish = false
+edition = "2021"
+rust-version = "1.78"
+
+[dependencies]
+axum = "0.8.4"
+env-file-reader = "0.3.0"
+tokio = { version = "1.45.0", features = ["rt-multi-thread"] }

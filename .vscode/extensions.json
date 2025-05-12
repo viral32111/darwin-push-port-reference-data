@@ -1,0 +1,11 @@
+{
+	"recommendations": [
+		"rust-lang.rust-analyzer", // Rust
+		"streetsidesoftware.code-spell-checker", // Spell Checker
+		"VisualStudioExptTeam.vscodeintellicode", // IntelliSense
+		"mikestead.dotenv", // .env
+		"redhat.vscode-yaml", // YAML
+		"tamasfe.even-better-toml", // TOML
+		"DotJoshJohnson.xml" // Pretty XML
+	]
+}

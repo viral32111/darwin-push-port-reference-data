@@ -2,8 +2,8 @@ use std::{collections::HashMap, env, error::Error, path::Path};
 
 use env_file_reader::read_file;
 
-#[derive(Debug)]
-pub struct AppConfig {
+#[derive(Clone)]
+pub struct AppState {
 	// HTTP server configuration
 	pub http_listen_ip_address: String,
 	pub http_listen_port_number: u16,
@@ -14,9 +14,13 @@ pub struct AppConfig {
 	pub aws_s3_access_key: String,
 	pub aws_s3_secret_key: String,
 	pub aws_s3_object_prefix: String,
+
+	// Downloads configuration
+	pub downloads_directory: String,
+	pub downloads_expiry: u64, // Seconds
 }
 
-impl Default for AppConfig {
+impl Default for AppState {
 	fn default() -> Self {
 		Self {
 			// HTTP server configuration
@@ -29,13 +33,17 @@ impl Default for AppConfig {
 			aws_s3_access_key: String::new(), // Required
 			aws_s3_secret_key: String::new(), // Required
 			aws_s3_object_prefix: "PPTimetable".to_string(),
+
+			// Downloads configuration
+			downloads_directory: "/var/cache/dpprd".to_string(),
+			downloads_expiry: 86400, // 1 day
 		}
 	}
 }
 pub fn load_configuration(
 	environment_variables_file_path: Option<&str>,
-) -> Result<AppConfig, Box<dyn Error>> {
-	let mut configuration = AppConfig::default(); // Start with defaults
+) -> Result<AppState, Box<dyn Error>> {
+	let mut configuration = AppState::default(); // Start with defaults
 	let mut environment_variables = HashMap::new(); // Empty by default
 
 	// Add any system environment variables
@@ -89,6 +97,16 @@ pub fn load_configuration(
 
 	if let Some(aws_s3_object_prefix) = environment_variables.get("DPPRD_S3_OBJECT_PREFIX") {
 		configuration.aws_s3_object_prefix = aws_s3_object_prefix.to_string();
+	}
+
+	if let Some(downloads_directory) = environment_variables.get("DPPRD_DOWNLOADS_DIRECTORY") {
+		configuration.downloads_directory = downloads_directory.to_string();
+	}
+
+	if let Some(_downloads_expiry) = environment_variables.get("DPPRD_DOWNLOADS_EXPIRY") {
+		if let Ok(downloads_expiry) = _downloads_expiry.parse::<u64>() {
+			configuration.downloads_expiry = downloads_expiry;
+		}
 	}
 
 	Ok(configuration)

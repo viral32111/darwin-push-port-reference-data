@@ -1,20 +1,20 @@
 use std::{fs, path::Path};
 
-use crate::env::AppState;
+use crate::env::MyConfiguration;
 use axum::{extract::State, response::Json};
 use chrono::Local;
 use regex::Regex;
 use s3::{creds::Credentials, Bucket};
 use serde_json::{json, Value};
 
-pub async fn post_sync(State(configuration): State<AppState>) -> Json<Value> {
+pub async fn post_sync(State(configuration): State<MyConfiguration>) -> Json<Value> {
 	// 1. Create an S3 client using the environment variables
 	let bucket = match Bucket::new(
-		&configuration.aws_s3_bucket_name,
-		configuration.aws_s3_region_name.parse().unwrap(),
+		&configuration.s3_bucket_name,
+		configuration.s3_region_name.parse().unwrap(),
 		Credentials::new(
-			Some(&configuration.aws_s3_access_key),
-			Some(&configuration.aws_s3_secret_key),
+			Some(&configuration.s3_access_key),
+			Some(&configuration.s3_secret_key),
 			None,
 			None,
 			None,
@@ -36,7 +36,7 @@ pub async fn post_sync(State(configuration): State<AppState>) -> Json<Value> {
 	// 2. List all objects from the S3 bucket
 	let objects = match bucket
 		.list(
-			format!("{}/", configuration.aws_s3_object_prefix),
+			format!("{}", configuration.s3_object_prefix),
 			Some("/".to_string()),
 		)
 		.await
@@ -62,16 +62,24 @@ pub async fn post_sync(State(configuration): State<AppState>) -> Json<Value> {
 	}
 
 	// 3. Determine which objects to download
-	let today = Local::now().format("%Y%m%d").to_string();
-	let pattern = Regex::new(&format!(
-		r"^PPTimetable/{}\d{{6}}_(ref_v4|v8)\.xml\.gz$",
-		today
-	))
-	.unwrap();
-	let relevant_objects = objects
-		.iter()
-		.filter(|object| pattern.is_match(&object.key))
-		.collect::<Vec<_>>();
+	let download_all_objects = true; // Debugging
+	let relevant_objects: Vec<_>;
+	if download_all_objects {
+		relevant_objects = objects.iter().collect::<Vec<_>>();
+	} else {
+		let today = Local::now().format("%Y%m%d").to_string();
+		let pattern = Regex::new(&format!(
+			r"^PPTimetable/{}\d{{6}}_(ref_v4|v8)\.xml\.gz$",
+			today
+		))
+		.unwrap();
+
+		relevant_objects = objects
+			.iter()
+			.filter(|object| pattern.is_match(&object.key))
+			.collect::<Vec<_>>();
+	}
+
 	if relevant_objects.is_empty() {
 		return Json(json!({
 			"status": 1,

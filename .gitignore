@@ -15,7 +15,11 @@ target/
 *.toml
 !*.example.toml
 
-# Example payloads
+# Agents
+.claude/
+.codex/
+
+# Payloads
 data/
 *.xml
 *.gz

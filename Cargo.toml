@@ -12,13 +12,22 @@ categories = [ "command-line-utilities", "database", "caching", "network-program
 include = [ "src", "README.md", "LICENSE.txt" ]
 publish = false
 edition = "2021"
-rust-version = "1.78"
+rust-version = "1.95"
 
 [dependencies]
-axum = { version = "0.8.4", features = ["json"] }
-chrono = "0.4.41"
-env-file-reader = "0.3.0"
-regex = "1.11.1"
-rust-s3 = "0.35.1"
-serde_json = "1.0.140"
-tokio = { version = "1.45.0", features = ["rt-multi-thread", "macros"] }
+dotenvy = "0.15.7"
+envy = "0.4.2"
+serde = { version = "1.0.228", features = ["derive"] }
+comfy-table = "7.2.2"
+anyhow = "1.0.102"
+async-compression = { version = "0.4.42", features = ["tokio", "gzip"] }
+aws-config = { version = "1.8.18", features = ["behavior-version-latest"] }
+aws-sdk-s3 = "1.137.0"
+aws-credential-types = { version = "1.2.14", features = ["hardcoded-credentials"] }
+fastrand = "2.4.1"
+tokio = { version = "1.52.3", features = ["full"] }
+regex = "1.12.4"
+chrono = "0.4.45"
+quick-xml = { version = "0.40.1", features = ["async-tokio"] }
+toml = { version = "1.1.2", features = ["parse"] }
+serde_json = "1.0.150"

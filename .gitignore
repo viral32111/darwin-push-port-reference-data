@@ -11,6 +11,11 @@ target/
 .env*
 !.env.example
 
+# Configuration files
+*.toml
+!*.example.toml
+
 # Example payloads
 data/
 *.xml
+*.gz

@@ -1,0 +1,83 @@
+{
+	"references": [{ "path": "./tsconfig.worker.json" }, { "path": "./tsconfig.bun.json" }],
+	"compilerOptions": {
+		// ECMA Standard
+		"module": "ES2022",
+		"target": "ES2024",
+		"lib": ["ES2024"],
+
+		// Framework support
+		"composite": true,
+		"types": [], // Worker runtime types come from worker-configuration.d.ts; only tsconfig.bun.json adds Bun and Node
+
+		// Code style & best practices
+		"strict": true,
+		"alwaysStrict": true,
+		"noImplicitAny": true,
+		"noImplicitThis": true,
+		"noImplicitReturns": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedIndexedAccess": true,
+		"noImplicitOverride": true,
+		"noPropertyAccessFromIndexSignature": true,
+		"strictNullChecks": true,
+		"strictFunctionTypes": true,
+		"strictBindCallApply": true,
+		"strictPropertyInitialization": true,
+		"useDefineForClassFields": true,
+		"allowUnreachableCode": false,
+		"allowArbitraryExtensions": false,
+		"allowUnusedLabels": false,
+
+		// File imports
+		"moduleResolution": "Bundler",
+		"moduleDetection": "force",
+		"esModuleInterop": true,
+		"allowImportingTsExtensions": false,
+		"allowSyntheticDefaultImports": true,
+		"forceConsistentCasingInFileNames": true,
+		"verbatimModuleSyntax": true,
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+		"skipLibCheck": true,
+		"preserveSymlinks": true,
+		"paths": {
+			"~/*": ["./source/*"], // Home-style imports
+			"$": ["./package.json"] // Project metadata
+		},
+
+		// Output
+		"noEmit": true, // Most likely using a bundler
+		"outDir": "dist",
+		"declarationDir": "dist",
+		"tsBuildInfoFile": "dist/.tsbuildinfo",
+		"sourceMap": true,
+		"inlineSources": true,
+		"inlineSourceMap": false,
+		"sourceRoot": "/", // Required for Sentry
+		"declaration": true,
+		"declarationMap": true,
+		"noEmitOnError": true,
+		"removeComments": false, // Preserve JSDoc
+		"incremental": true,
+		"newLine": "lf",
+
+		// Experimental
+		"experimentalDecorators": true,
+		"emitDecoratorMetadata": true,
+
+		// Ease debugging
+		"pretty": true,
+		"listFiles": false, // We have too many files
+		"listEmittedFiles": true,
+		"extendedDiagnostics": true, // Outputs timing details
+		"noErrorTruncation": true, // Show full types
+
+		// No vanilla JavaScript
+		"checkJs": false,
+		"allowJs": false
+	},
+	"files": []
+}

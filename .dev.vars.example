@@ -1,0 +1,11 @@
+NODE_ENV = "development"
+
+DPPRD_S3_REGION = "eu-west-2"
+DPPRD_S3_BUCKET = ""
+DPPRD_S3_OBJECT_PREFIX = "PPTimetable/"
+DPPRD_S3_ACCESS_KEY = ""
+DPPRD_S3_SECRET_KEY = ""
+
+SENTRY_DSN = null
+
+TEST_S3 = true

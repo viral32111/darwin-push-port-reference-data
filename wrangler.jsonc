@@ -1,0 +1,38 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "dpprd",
+	"main": "source/main.ts",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": [],
+	"minify": true,
+	"upload_source_maps": true,
+	"send_metrics": false,
+	"observability": {
+		"enabled": true
+	},
+	"workers_dev": true,
+	"preview_urls": false,
+	"placement": {
+		"mode": "smart"
+	},
+	"keep_vars": true,
+	"kv_namespaces": [
+		{
+			"binding": "DPPRD_CACHE",
+			"id": "c4040321957348b9afb179405810f2ee" // Created on the first deploy, which writes the ID here
+		}
+	],
+	"vars": {
+		"NODE_ENV": "production",
+		"DPPRD_S3_REGION": "eu-west-2",
+		"DPPRD_S3_OBJECT_PREFIX": "PPTimetable/"
+	},
+	"triggers": {
+		"crons": [
+			"10 * * * *"
+		] // Darwin publishes at around 02:05 UK time, but can publish revisions at any time
+	},
+	"version_metadata": {
+		"binding": "CF_VERSION_METADATA"
+	}
+}

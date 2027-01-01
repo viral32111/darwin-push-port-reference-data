@@ -1,0 +1,8 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"tsBuildInfoFile": "dist/.tsbuildinfo.worker"
+	},
+	"include": ["source/**/*.ts", "source/**/*.tsx", "**/*.d.ts", "package.json"],
+	"exclude": ["node_modules", "dist", "docs", "scripts", "**/*.test.ts", "**/*.test.tsx", "**/*.js", "**/*.jsx"]
+}

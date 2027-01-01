@@ -1,0 +1,151 @@
+{
+	// Title
+	"window.title": "Darwin Push Port Reference Data (Cloudflare Worker)",
+
+	// Format & fix with oxlint/oxfmt on file save
+	"oxc.fixKind": "all", // --fix --fix-suggestions --fix-dangerously
+	"[typescript][typescriptreact][json][jsonc][css][tailwindcss]": {
+		"editor.formatOnSave": true,
+		"editor.formatOnSaveMode": "file",
+
+		"editor.defaultFormatter": "oxc.oxc-vscode",
+
+		"editor.codeActionsOnSave": {
+			"source.fixAll.oxc": "explicit",
+
+			// oxfmt & oxlint handles these for us, which is good as the VSCode built-in has a bug where semicolons are briefly inserted - https://github.com/microsoft/vscode/issues/49223, https://github.com/microsoft/TypeScript/issues/19882
+			"source.organizeImports": "never",
+			"source.removeUnusedImports": "never"
+		}
+	},
+
+	// Show problems as soon as possible
+	"oxc.lint.run": "onType",
+
+	// Use the installed versions of oxfmt & oxlint
+	"oxc.path.oxfmt": "./node_modules/.bin/oxfmt",
+	"oxc.path.oxlint": "./node_modules/.bin/oxlint",
+
+	// Use the native TypeScript server
+	"js/ts.experimental.useTsgo": true,
+	"js/ts.tsdk.path": "./node_modules/@typescript/native-preview",
+
+	// Full types on hover - https://stackoverflow.com/a/78813079
+	"js/ts.hover.maximumLength": 1000,
+
+	// Ensure TypeScript awareness
+	"oxc.typeAware": true,
+
+	// Avoid tooling conflicts
+	"eslint.enable": false,
+	"prettier.enable": false,
+
+	// Rewrite imports when moving files
+	"js/ts.updateImportsOnFileMove.enabled": "always",
+
+	// Indent with tabs by default
+	"editor.detectIndentation": true,
+	"editor.insertSpaces": false,
+	"editor.indentSize": "tabSize",
+	"editor.tabSize": 4,
+
+	// Indent with spaces in YAML files
+	"[yaml]": { "editor.insertSpaces": true, "editor.tabSize": 2 },
+
+	// Force file format
+	"files.eol": "\n",
+	"files.encoding": "utf8",
+	"files.insertFinalNewline": true,
+
+	// Force file type associations
+	"files.associations": {
+		"**/*.vars*": "dotenv"
+	},
+
+	// Show & trim unnecessary whitespace
+	"editor.renderWhitespace": "boundary",
+	"editor.trimAutoWhitespace": true,
+	"files.trimTrailingWhitespace": true,
+	"files.trimFinalNewlines": true,
+
+	// Close strings, comments & brackets
+	"editor.autoClosingQuotes": "always",
+	"editor.autoClosingComments": "always",
+	"editor.autoClosingBrackets": "always",
+
+	// Show parameter names & enum values
+	"editor.inlayHints.enabled": "on",
+	"js/ts.inlayHints.parameterNames.enabled": "all",
+	"js/ts.inlayHints.enumMemberValues.enabled": true,
+
+	// Highlight matching brackets
+	"editor.bracketPairColorization.enabled": true,
+
+	// Show color picker next to RGB/hex codes
+	"editor.colorDecorators": true,
+
+	// Smoother animations
+	"editor.smoothScrolling": true,
+	"editor.cursorBlinking": "smooth",
+	"editor.cursorStyle": "line-thin",
+	"editor.cursorSmoothCaretAnimation": "on",
+	"terminal.integrated.smoothScrolling": true,
+	"workbench.list.smoothScrolling": true,
+
+	// IntelliSense
+	"editor.inlineSuggest.enabled": true,
+
+	// Pin tabs
+	"workbench.editor.pinnedTabsOnSeparateRow": true,
+	"workbench.editor.preventPinnedEditorClose": "never",
+	"workbench.editor.pinnedTabSizing": "normal",
+	"workbench.editor.showTabs": "multiple",
+
+	// Prevent bad import suggestions
+	"js/ts.preferences.autoImportFileExcludePatterns": ["$/**/*"],
+	"js/ts.preferences.autoImportSpecifierExcludeRegexes": ["^\\$/"],
+
+	// Make Copilot aware of TypeScript
+	"github.copilot.chat.languageContext.typescript.enabled": true,
+	"github.copilot.chat.edits.temporalContext.enabled": true,
+	"github.copilot.chat.editor.temporalContext.enabled": true,
+
+	// Check code, configs & docs for spelling mistakes
+	"cSpell.language": "en-GB",
+	"cSpell.files": ["**/*"],
+	"cSpell.words": ["boolify", "dpprd", "redocly", "selfsigned", "tsgolint", "vars"],
+
+	// Custom colours
+	"workbench.colorCustomizations": {
+		"titleBar.activeBackground": "#f6821f",
+		"titleBar.activeForeground": "#ffffff",
+		"titleBar.inactiveBackground": "#e0781d",
+		"titleBar.inactiveForeground": "#ffffff",
+
+		"statusBar.background": "#f6821f",
+		"statusBar.foreground": "#ffffff",
+		"statusBar.inactiveBackground": "#e0781d",
+		"statusBarItem.hoverBackground": "#e0781d",
+		"statusBarItem.hoverForeground": "#ffffff",
+		"statusBarItem.remoteBackground": "#e0781d",
+		"statusBarItem.remoteForeground": "#ffffff",
+
+		"activityBar.background": "#f6821f",
+		"activityBar.foreground": "#ffffff",
+		"activityBar.inactiveForeground": "#ffffff",
+
+		"modernActivityBar.border": "#ffffff88",
+
+		"modernActivityBarItem.activeBackground": "#e0781d",
+		"modernActivityBarItem.activeForeground": "#ffffff",
+
+		"modernActivityBarItem.hoverBackground": "#e0781d",
+		"modernActivityBarItem.hoverForeground": "#ffffff",
+
+		"activityBarBadge.background": "#ffffff",
+		"activityBarBadge.foreground": "#f6821f",
+
+		"commandCenter.foreground": "#ffffff",
+		"commandCenter.border": "#ffffff"
+	}
+}

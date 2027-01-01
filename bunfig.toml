@@ -1,0 +1,8 @@
+# Do not send usage statistics to the Bun team
+telemetry = false
+
+# Always install all dependencies in package.json - https://bun.sh/docs/cli/install#configuration
+[install]
+dev = true
+optional = true
+peer = true

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+docs/
+*.tsbuildinfo
+.*.bun-build
+
+# Downloads
+data/
+
+# Wrangler
+.wrangler/
+worker-configuration.d.ts
+
+# Sentry
+.sentryclirc
+
+# Environment variables
+.*.vars*
+!.*.vars*.example
+
+# Self-signed TLS certificates
+.tls/
+
+# Agents
+.claude/
+.codex/
+
+# macOS & Windows
+.DS_Store
+Thumbs.db

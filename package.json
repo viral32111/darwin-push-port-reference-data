@@ -1,0 +1,83 @@
+{
+	"name": "darwin-push-port-reference-data",
+	"version": "0.1.0",
+	"homepage": "https://dpprd.viral32111.workers.dev",
+	"description": "API for querying National Rail's timetable & reference data.",
+	"type": "module",
+	"main": "dist/main.js",
+	"module": "dist/main.js",
+	"scripts": {
+		"clean": "git clean -d -f -X -e '!.*.vars' -e '!.claude/*' -e '!.codex/*'",
+		"reset": "bun clean && bun install && bun pipeline",
+		"renovate": "([ -n \"${CI}\" ] || bun upgrade) && bun outdated && bun update --latest && bun install --force",
+		"format": "oxfmt --ignore-path /dev/null source",
+		"lint": "oxlint --format stylish --allow no-deprecated",
+		"fix": "bun lint --fix --fix-suggestions --fix-dangerously",
+		"check": "bun check:bun && bun check:worker",
+		"check:bun": "rm -f dist/.tsbuildinfo.bun && tsgo --project tsconfig.bun.json",
+		"check:worker": "rm -f dist/.tsbuildinfo.worker && tsgo --project tsconfig.worker.json",
+		"test": "NODE_ENV=test bun test --env-file=.dev.vars --pass-with-no-tests --isolate --parallel=4 --timeout=30000",
+		"tls": "mkcert -install && rm -v -r -f .tls && mkdir -v -p .tls && mkcert -cert-file .tls/certificate.pem -key-file .tls/private.pem workers.local localhost 127.0.0.1",
+		"dev": "bun tls && wrangler dev --local-protocol https --ip 127.0.0.1 --port 8080 --https-cert-path .tls/certificate.pem --https-key-path .tls/private.pem --live-reload",
+		"setup": "wrangler types",
+		"build": "wrangler deploy --dry-run --outdir dist && bun minify",
+		"minify": "find dist -type f -name '*.js.map' -exec sh -c 'jq --raw-output --compact-output --monochrome-output . $0 | sponge $0 && du --summarize --human-readable $0' {} \\;",
+		"pipeline": "bun lint && bun check && bun run test && bun run build",
+		"deploy": "wrangler deploy",
+		"logs": "wrangler tail",
+		"download": "bun run --bun --env-file=.dev.vars --no-clear-screen scripts/download.ts",
+		"docs:types": "typedoc --includeVersion --skipErrorChecking --cleanOutputDir true --html docs --entryPointStrategy expand source",
+		"docs:openapi": "bun run --bun --no-env-file --no-clear-screen scripts/openapi.ts && redocly lint docs/openapi.yaml && redocly build-docs docs/openapi.yaml --title 'DPPRD API' --output docs/openapi.html",
+		"docs": "bun docs:types && bun docs:openapi",
+		"bump": "npm version --no-git-tag-version patch"
+	},
+	"author": {
+		"name": "viral32111",
+		"email": "contact@viral32111.com",
+		"url": "https://viral32111.com"
+	},
+	"contributors": [
+		"viral32111 <contact@viral32111.com>"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/viral32111/darwin-push-port-reference-data.git"
+	},
+	"bugs": {
+		"url": "https://github.com/viral32111/darwin-push-port-reference-data/issues",
+		"email": "contact@viral32111.com"
+	},
+	"keywords": [
+		"national-rail",
+		"darwin-push-port",
+		"cloudflare-worker",
+		"micro-service"
+	],
+	"license": "AGPL-3.0-only",
+	"private": true,
+	"dependencies": {
+		"@arcjet/ip": "^1.17.0",
+		"@sentry/cloudflare": "^11.23.0",
+		"aws4fetch": "^1.0.20",
+		"try": "^1.0.3",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@faker-js/faker": "^10.6.0",
+		"@redocly/cli": "^2.87.0",
+		"@sentry/cli": "^4.0.1",
+		"@types/bun": "^1.4.5",
+		"@typescript-eslint/eslint-plugin": "^8.74.0",
+		"@typescript/native-preview": "^7.0.0-dev.20260707.2",
+		"eslint-plugin-no-only-tests": "^3.4.0",
+		"eslint-plugin-perfectionist": "^5.14.0",
+		"eslint-plugin-tsdoc": "^0.5.4",
+		"oxfmt": "^0.81.0",
+		"oxlint": "^1.96.0",
+		"oxlint-tsgolint": "^7.0.2009",
+		"typedoc": "^0.28.20",
+		"wrangler": "^4.171.0",
+		"yaml": "^2.9.1",
+		"zod-openapi": "^6.0.3"
+	}
+}

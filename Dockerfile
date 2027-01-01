@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Start from Alpine Linux
-FROM alpine:3.19
+FROM alpine:3.25
 
 # Create an unprivileged user
 ENV USER_ID=1000 USER_NAME=user USER_HOME=/home/user
